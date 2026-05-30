@@ -12,6 +12,8 @@ class HomePage:
         self.shopping_cart = page.locator(".shopping_cart_link")
         self.add_to_cart_buttons = page.locator(".btn.btn_primary.btn_small.btn_inventory")
         self.menu_button = page.locator("#react-burger-menu-btn")
+        self.footer = [page.locator(".social_twitter"), page.locator(".social_facebook"), page.locator(".social_linkedin")]
+        self.footer_text = page.locator(".footer_copy")
 
     def filter_products(self, filter_option: str):
         self.filter_dropdown.select_option(filter_option)
@@ -20,3 +22,7 @@ class HomePage:
         product_locator = self.page.locator(f".inventory_item:has-text('{product_name}')")
         add_to_cart_button = product_locator.locator(".btn.btn_primary.btn_small.btn_inventory")
         add_to_cart_button.click()
+
+    def footer_icon_click(self, icon_name: str):
+        icon_locator = self.page.locator(f".social_{icon_name}")
+        icon_locator.click()

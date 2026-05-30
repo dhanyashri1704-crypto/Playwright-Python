@@ -37,3 +37,20 @@ def test_menu_button(logged_in_page: Page):
     expect(home_page.menu_button).to_be_visible()
     home_page.menu_button.click()
     expect(home_page.page.locator(".bm-menu")).to_be_visible()
+
+def test_footer(logged_in_page: Page):
+    home_page = HomePage(logged_in_page)
+    # Check footer icons and text
+    for icon in home_page.footer:
+        expect(icon).to_be_visible()
+    expect(home_page.footer_text).to_have_text("© 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy") 
+
+#def test_footer_links(logged_in_page: Page):
+    #home_page = HomePage(logged_in_page)
+    # Check footer links functionality
+    #home_page.footer_icon_click("twitter")
+    #expect(home_page.page).to_have_url("https://twitter.com/saucelabs")
+    #home_page.footer_icon_click("facebook")
+    #expect(home_page.page).to_have_url("https://www.facebook.com/saucelabs")
+    #home_page.footer_icon_click("linkedin")
+    #expect(home_page.page).to_have_url("https://www.linkedin.com/company/sauce-labs/")

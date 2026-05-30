@@ -71,7 +71,7 @@ def test_checkout_process(logged_in_page: Page):
     expect(cart_page.cart_payment_information.nth(0)).to_have_text("Payment Information:")
     expect(cart_page.cart_payment_value).to_have_text("SauceCard #31337")
     expect(cart_page.cart_shipping_information.nth(1)).to_have_text("Shipping Information:")
-    expect(cart_page.cart_shipping_value).to_have_text("FREE PONY EXPRESS DELIVERY!")
+    expect(cart_page.cart_shipping_value).to_have_text("Free Pony Express Delivery!")
     expect(cart_page.cart_total_price).to_have_text("Total: $8.63")
     cart_page.click_finish_button()
     # Verify that the user is navigated to the order confirmation page
